@@ -1,0 +1,308 @@
+<mxfile host="app.diagrams.net" pages="5">
+  <diagram name="1. Запись на приём" id="dfd-asis-p1">
+    <mxGraphModel dx="1164" dy="785" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD As-Is. Процесс 1: Запись пациента на приём (ресепшен)" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="20" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p1pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Приём обращения,&#xa;идентификация пациента&#xa;(сотрудник ресепшена)" vertex="1">
+          <mxGeometry height="110" width="200" x="420" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="p1pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Регистрация записи&#xa;в журнале специалиста" vertex="1">
+          <mxGeometry height="100" width="200" x="420" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="p1pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Заключение контракта,&#xa;сканирование документов" vertex="1">
+          <mxGeometry height="100" width="200" x="420" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="p1d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Patients&#xa;[Excel, общий диск]" vertex="1">
+          <mxGeometry height="60" width="200" x="850" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="p1d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=0;" value="D2. Journal-Doctor-FIO&#xa;[Excel, общий диск]" vertex="1">
+          <mxGeometry height="60" width="200" x="850" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p1d3" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;perimeterSpacing=0;strokeWidth=0;" value="D3. Сканы контрактов&#xa;[PDF/JPG, общий диск]" vertex="1">
+          <mxGeometry height="60" width="200" x="850" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="p1f1" edge="1" parent="1" source="p1e1" style="endArrow=blockThin;html=1;fontSize=10;" target="p1pr1" value="Ф. И. О., дата рождения, телефон,&#xa;e-mail, расширенная анкета (устно/бумага)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1f2" edge="1" parent="1" source="p1pr1" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p1d1" value="поиск / внесение пациента&#xa;(чтение-запись без аудита)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1f3" edge="1" parent="1" source="p1pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="p1pr2" value="данные записи (пациент, врач, время)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1f4" edge="1" parent="1" source="p1pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="p1d2" value="внесение строки записи">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1f5" edge="1" parent="1" source="p1e1" style="endArrow=blockThin;html=1;fontSize=10;" target="p1pr3" value="паспортные данные, подпись">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1f6" edge="1" parent="1" source="p1pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="p1d3" value="скан контракта (без учёта в системах)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ffe6cc;strokeColor=#d79b00;size=14;" value="Проблемы: доступ к D1–D3 у всех доменных пользователей; данные в открытом виде; анкета и контракт нигде не учтены; аудит отсутствует" vertex="1">
+          <mxGeometry height="90" width="320" x="770" y="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. Приём у врача" id="dfd-asis-p2">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD As-Is. Процесс 2: Приём у врача и ведение медкарты" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p2pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Просмотр своего&#xa;журнала записей (врач)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Приём пациента,&#xa;сбор жалоб и анамнеза" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="p2pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Оформление заключения,&#xa;ведение медкарты" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="p2pr4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P4. Выдача направления&#xa;на анализы" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="p2d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Journal-Doctor-FIO&#xa;[Excel, общий диск]" vertex="1">
+          <mxGeometry height="60" width="210" x="810" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p2d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. Папка пациента Pacient-FIO-BD&#xa;[Excel/JPG/PDF, общий диск]" vertex="1">
+          <mxGeometry height="60" width="210" x="810" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="p2f1" edge="1" parent="1" source="p2pr1" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p2d1" value="чтение и редактирование журнала">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2f2" edge="1" parent="1" source="p2e1" style="endArrow=blockThin;html=1;fontSize=10;" target="p2pr2" value="жалобы, анамнез,&#xa;хронические заболевания">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2f3" edge="1" parent="1" source="p2pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="p2pr3" value="данные осмотра">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2f4" edge="1" parent="1" source="p2pr3" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p2d2" value="чтение истории / запись заключения&#xa;(врачебная тайна, без разграничения доступа)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2f5" edge="1" parent="1" source="p2pr4" style="endArrow=blockThin;html=1;fontSize=10;" target="p2e1" value="направление (бумага)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2f6" edge="1" parent="1" source="p2pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="p2pr4" value="план обследования">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ffe6cc;strokeColor=#d79b00;size=14;" value="Проблемы: медкарты (спецкатегория ПДн) доступны всем сотрудникам; нет истории изменений; врач видит папки чужих пациентов" vertex="1">
+          <mxGeometry height="90" width="320" x="700" y="550" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3. Оплата услуг" id="dfd-asis-p3">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD As-Is. Процесс 3: Оплата медицинских услуг" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="10" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p3pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Приём оплаты&#xa;(кассир)" vertex="1">
+          <mxGeometry height="100" width="190" x="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p3pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Фискализация&#xa;(ККМ)" vertex="1">
+          <mxGeometry height="100" width="190" x="320" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="p3pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Процессинг платежей&#xa;(бухгалтер)" vertex="1">
+          <mxGeometry height="100" width="190" x="320" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="p3d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Двойной учёт кассира&#xa;[Excel, локально/общий диск]" vertex="1">
+          <mxGeometry height="60" width="220" x="870" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="p3d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. 1С:Бухгалтерия предприятия&#xa;[файловая БД на сервере]" vertex="1">
+          <mxGeometry height="60" width="220" x="870" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="p3f1" edge="1" parent="1" source="p3e1" style="endArrow=blockThin;html=1;fontSize=10;" target="p3pr1" value="оплата (наличные/карта)&lt;br&gt;, Ф. И. О., услуга">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3f2" edge="1" parent="1" source="p3pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="p3pr2" value="сумма, позиция чека">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3f3" edge="1" parent="1" source="p3pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="p3d1" value="дублирующая запись платежа&#xa;(копия данных вне 1С)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3f4" edge="1" parent="1" source="p3pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="p3d2" value="информация о принятии денежных средств&#xa;[TCP/IP + OLE, без шифрования]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3f5" edge="1" parent="1" source="p3pr3" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p3d2" value="сверка, проводки, отчётность&#xa;(чтение-запись файловой БД)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3f6" edge="1" parent="1" source="p3pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="p3e1" value="чек">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ffe6cc;strokeColor=#d79b00;size=14;" value="Проблемы: двойной учёт (Excel + 1С) без автоматической сверки; OLE-канал без шифрования; файловая БД 1С читается напрямую с диска" vertex="1">
+          <mxGeometry height="100" width="320" x="820" y="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4. Учёт анализов" id="dfd-asis-p4">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD As-Is. Процесс 4: Учёт анализов (взаимодействие с лабораторией)" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p4e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Лаборатория&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p4e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="p4pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Отправка заявки&#xa;и биоматериала&#xa;(направление, Ф. И. О., ДР)" vertex="1">
+          <mxGeometry height="110" width="200" x="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p4pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Приём результатов&#xa;анализов (файлы/бумага)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="p4pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Ручная регистрация&#xa;в реестре за день" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p4pr4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P4. Раскладка результатов&#xa;по папкам пациентов" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="p4d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. RegistryByDate&#xa;[Excel, общий диск, копится по дням]" vertex="1">
+          <mxGeometry height="60" width="230" x="680" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p4d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. Папка пациента&#xa;[JPG/PDF, общий диск]" vertex="1">
+          <mxGeometry height="60" width="230" x="680" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="p4f1" edge="1" parent="1" source="p4pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="p4e1" value="заявка + ПДн пациента&#xa;(без контроля канала)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4f2" edge="1" parent="1" source="p4e1" style="endArrow=blockThin;html=1;fontSize=10;" target="p4pr2" value="результаты анализов&#xa;(врачебная тайна, почта/носители)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4f3" edge="1" parent="1" source="p4pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="p4pr3" value="результат">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4f4" edge="1" parent="1" source="p4pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="p4d1" value="строка реестра (ручной ввод)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4f5" edge="1" parent="1" source="p4pr4" style="endArrow=blockThin;html=1;fontSize=10;" target="p4d2" value="файл результата">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4f6" edge="1" parent="1" source="p4pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="p4pr4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4f7" edge="1" parent="1" source="p4pr4" style="endArrow=blockThin;html=1;fontSize=10;" target="p4e2" value="результат анализа (выдача)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ffe6cc;strokeColor=#d79b00;size=14;" value="Проблемы: передача врачебной тайны во внешнюю организацию без защищённого канала и контракта по данным; ручной двойной ввод; Data Lineage отсутствует" vertex="1">
+          <mxGeometry height="110" width="320" x="680" y="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5. Бэк-офис" id="dfd-asis-p5">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p5title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD As-Is. Процесс 5: Бэк-офис — бухгалтерия, кадры, склад" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p5e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Сотрудник&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p5e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Поставщик&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="p5e3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="ФНС / госорганы&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p5pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Кадровый учёт&#xa;и расчёт зарплаты&#xa;(бухгалтерия)" vertex="1">
+          <mxGeometry height="110" width="200" x="320" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p5pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Учёт ТМЦ и закупок&#xa;(склад)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="p5pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Подготовка налоговой&#xa;отчётности" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="p5d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. 1С:Бухгалтерия предприятия&#xa;[файловая БД на сервере]" vertex="1">
+          <mxGeometry height="60" width="230" x="710" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="p5d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. 1С:Торговля и склад&#xa;[файловая БД на сервере]" vertex="1">
+          <mxGeometry height="60" width="230" x="710" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="p5f1" edge="1" parent="1" source="p5e1" style="endArrow=blockThin;html=1;fontSize=10;" target="p5pr1" value="ПДн сотрудника, &lt;br&gt;оклад, табель,&lt;br&gt;больничные">
+          <mxGeometry relative="1" x="-0.0005" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5f2" edge="1" parent="1" source="p5pr1" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p5d1" value="кадровые записи, начисления">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5f3" edge="1" parent="1" source="p5e2" style="endArrow=blockThin;html=1;fontSize=10;" target="p5pr2" value="накладные, счета">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5f4" edge="1" parent="1" source="p5pr2" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p5d2" value="приход/расход ТМЦ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5f5" edge="1" parent="1" source="p5d2" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="p5d1" value="внутриплатформенный обмен [OLE,&#xa;без контроля передаваемых данных]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="460" />
+              <mxPoint x="960" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5f6" edge="1" parent="1" source="p5d1" style="endArrow=blockThin;html=1;fontSize=10;" target="p5pr3" value="данные для деклараций">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="300" />
+              <mxPoint x="620" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5f7" edge="1" parent="1" source="p5pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="p5e3" value="отчётность">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ffe6cc;strokeColor=#d79b00;size=14;" value="Проблемы: файловые БД 1С доступны на чтение всем, у кого есть доступ к каталогу; OLE-обмен не контролируется; зарплатные данные не изолированы" vertex="1">
+          <mxGeometry height="100" width="320" x="680" y="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

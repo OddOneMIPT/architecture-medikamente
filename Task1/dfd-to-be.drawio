@@ -1,0 +1,326 @@
+<mxfile host="app.diagrams.net" pages="5">
+  <diagram name="1. Запись на приём (To-Be)" id="dfd-tobe-p1">
+    <mxGraphModel dx="1164" dy="785" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD To-Be. Процесс 1: Запись пациента на приём — меры защиты на каждом этапе" vertex="1">
+          <mxGeometry height="30" width="800" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t1e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="t1pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Приём обращения,&#xa;идентификация пациента&#xa;(ресепшен / портал)" vertex="1">
+          <mxGeometry height="110" width="200" x="320" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="t1pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Регистрация записи&#xa;в системе записи" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="t1pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Заключение контракта&#xa;(электронный документ)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="t1d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Реестр пациентов&#xa;[PostgreSQL, тег confidential-pii]" vertex="1">
+          <mxGeometry height="60" width="230" x="790" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="t1d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. Журнал записей&#xa;[PostgreSQL, тег confidential-pii]" vertex="1">
+          <mxGeometry height="60" width="230" x="790" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="t1d3" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D3. Хранилище документов&#xa;[S3 + SSE, тег confidential-pii]" vertex="1">
+          <mxGeometry height="60" width="230" x="790" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="t1f1" edge="1" parent="1" source="t1e1" style="endArrow=blockThin;html=1;fontSize=10;" target="t1pr1" value="минимальная анкета + согласие на обработку ПДн&#xa;[TLS 1.3, Data Minimization]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1f2" edge="1" parent="1" source="t1pr1" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="t1d1" value="чтение/запись через API [mTLS],&#xa;RBAC «ресепшен», маскирование в UI, аудит">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1f3" edge="1" parent="1" source="t1pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="t1pr2" value="ID пациента (псевдоним вместо Ф. И. О.)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1f4" edge="1" parent="1" source="t1pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="t1d2" value="запись через API [mTLS], аудит-лог">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1f5" edge="1" parent="1" source="t1e1" style="endArrow=blockThin;html=1;fontSize=10;" target="t1pr3" value="паспортные данные [TLS, ввод без хранения скана]">
+          <mxGeometry relative="1" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="120" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1f6" edge="1" parent="1" source="t1pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="t1d3" value="документ [шифрование at rest,&#xa;доступ по заявке, retention-политика]">
+          <mxGeometry relative="1" x="0.0018" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1iam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="IAM (RBAC/ABAC)&#xa;аутентификация и авторизация&#xa;каждого обращения" vertex="1">
+          <mxGeometry height="70" width="200" x="560" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t1audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Аудит-лог + мониторинг&#xa;(все операции с тегированными данными)" vertex="1">
+          <mxGeometry height="70" width="220" x="800" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t1note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;size=14;" value="Меры этапа: Data Minimization при сборе; согласие фиксируется; ПДн только в СУБД с TDE; теги конфиденциальности; доступ через API + IAM; полный аудит" vertex="1">
+          <mxGeometry height="130" width="240" x="20" y="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. Приём у врача (To-Be)" id="dfd-tobe-p2">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD To-Be. Процесс 2: Приём у врача и ведение ЭМК — меры защиты" vertex="1">
+          <mxGeometry height="30" width="800" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t2e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="t2pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Просмотр расписания&#xa;[ABAC: только свои записи]" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="t2pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Приём пациента,&#xa;сбор анамнеза" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="t2pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Ведение электронной&#xa;медкарты (ЭМК)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="t2pr4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P4. Электронное направление&#xa;на анализы" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="t2d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Журнал записей&#xa;[PostgreSQL, тег confidential-pii]" vertex="1">
+          <mxGeometry height="60" width="240" x="790" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t2d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. ЭМК — домен «врачебная тайна»&#xa;[PostgreSQL + TDE, тег medical-secret,&#xa;отдельные ключи шифрования]" vertex="1">
+          <mxGeometry height="80" width="240" x="790" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="t2f1" edge="1" parent="1" source="t2pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="t2d1" value="чтение [ABAC: doctor_id = свой],&#xa;аудит каждого обращения">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2f2" edge="1" parent="1" source="t2e1" style="endArrow=blockThin;html=1;fontSize=10;" target="t2pr2" value="жалобы, анамнез [фиксируется только&#xa;необходимое — Data Minimization]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2f3" edge="1" parent="1" source="t2pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="t2pr3" value="данные осмотра">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2f4" edge="1" parent="1" source="t2pr3" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="t2d2" value="чтение/запись [mTLS, ABAC: лечащий врач&#xa;пациента; версионирование; полный аудит]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2f5" edge="1" parent="1" source="t2pr4" style="endArrow=blockThin;html=1;fontSize=10;" target="t2e1" value="направление в ЛК пациента [TLS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t2f6" edge="1" parent="1" source="t2pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="t2pr4" value="план обследования">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;size=14;" value="Меры этапа: ЭМК — выделенный домен данных с тегом medical-secret; доступ только лечащему врачу (ABAC) и пациенту к своим данным; немедицинский персонал не видит диагнозы (маскирование); алерты на нетипичный доступ (массовое чтение карт)" vertex="1">
+          <mxGeometry height="150" width="320" x="700" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="t2iam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="IAM (RBAC/ABAC) + аудит-лог" vertex="1">
+          <mxGeometry height="50" width="240" x="720" y="230" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3. Оплата услуг (To-Be)" id="dfd-tobe-p3">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t3title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD To-Be. Процесс 3: Оплата услуг — меры защиты" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t3e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="t3pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Приём оплаты&#xa;(касса / платёжный шлюз)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="t3pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Фискализация (ККМ)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="t3pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Процессинг и сверка&#xa;(автоматическая)" vertex="1">
+          <mxGeometry height="100" width="200" x="320" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="t3d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Платёжный сервис&#xa;[PostgreSQL, тег confidential-finance,&#xa;токенизация карт]" vertex="1">
+          <mxGeometry height="80" width="250" x="810" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="t3d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. 1С:Бухгалтерия&#xa;[клиент-серверный режим, СУБД,&#xa;роли на уровне 1С]" vertex="1">
+          <mxGeometry height="80" width="250" x="810" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="t3f1" edge="1" parent="1" source="t3e1" style="endArrow=blockThin;html=1;fontSize=10;" target="t3pr1" value="оплата [TLS; карта не хранится — токен эквайера]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3f2" edge="1" parent="1" source="t3pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="t3pr2" value="сумма, позиция чека [защищённый канал]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3f3" edge="1" parent="1" source="t3pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="t3d1" value="единственная запись платежа [API, mTLS] —&#xa;двойной учёт в Excel упразднён">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3f4" edge="1" parent="1" source="t3pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="t3pr3" value="фискальные данные [API вместо OLE, mTLS]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3f5" edge="1" parent="1" source="t3pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="t3d2" value="проводки [интеграция&lt;br&gt;через API, аудит]">
+          <mxGeometry relative="1" x="0.375" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3f6" edge="1" parent="1" source="t3pr3" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="t3d1" value="автоматическая сверка платежей">
+          <mxGeometry relative="1" x="-0.0748" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="640" y="600" />
+              <mxPoint x="640" y="340" />
+              <mxPoint x="935" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3f7" edge="1" parent="1" source="t3pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="t3e1" value="чек (электронный/бумажный)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;size=14;" value="Меры этапа: единый источник правды (платёжный сервис), Excel-дубликат упразднён; токенизация платёжных данных; 1С переведена в клиент-серверный режим; все каналы — TLS/mTLS; сверка автоматическая; полный аудит операций" vertex="1">
+          <mxGeometry height="130" width="330" x="680" y="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4. Учёт анализов (To-Be)" id="dfd-tobe-p4">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t4title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD To-Be. Процесс 4: Учёт анализов — API-интеграция с лабораторией" vertex="1">
+          <mxGeometry height="30" width="800" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t4e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Лаборатория&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="t4e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Пациент&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="t4pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. API Gateway:&#xa;контракт-валидация,&#xa;скрытие конф. категорий" vertex="1">
+          <mxGeometry height="110" width="210" x="320" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="t4pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Сервис интеграции&#xa;с лабораторией&#xa;(заявки/результаты)" vertex="1">
+          <mxGeometry height="110" width="210" x="320" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="t4pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Публикация результата&#xa;в ЭМК и ЛК пациента" vertex="1">
+          <mxGeometry height="100" width="210" x="320" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="t4d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. Реестр заявок и результатов&#xa;[PostgreSQL, тег medical-secret]" vertex="1">
+          <mxGeometry height="60" width="250" x="800" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="t4d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. ЭМК — домен «врачебная тайна»&#xa;[TDE, тег medical-secret]" vertex="1">
+          <mxGeometry height="60" width="250" x="800" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="t4f1" edge="1" parent="1" source="t4pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="t4e1" value="заявка: псевдоним пациента (ID) вместо Ф. И. О.&#xa;[mTLS, API-контракт скрывает конф. поля]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4f2" edge="1" parent="1" source="t4e1" style="endArrow=blockThin;html=1;fontSize=10;" target="t4pr1" value="результат по ID заявки [mTLS, OAuth2 client credentials,&#xa;rate limiting, схема-валидация]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="320" />
+              <mxPoint x="280" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t4f3" edge="1" parent="1" source="t4pr1" style="endArrow=blockThin;html=1;fontSize=10;" target="t4pr2" value="валидированный результат">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4f4" edge="1" parent="1" source="t4pr2" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="t4d1" value="сопоставление ID → пациент&#xa;(деанонимизация только внутри контура)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4f5" edge="1" parent="1" source="t4pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="t4d2" value="результат в ЭМК [аудит]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4f6" edge="1" parent="1" source="t4pr2" style="endArrow=blockThin;html=1;fontSize=10;" target="t4pr3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4f7" edge="1" parent="1" source="t4pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="t4e2" value="уведомление + результат в ЛК&#xa;[TLS, пациент видит только свои данные]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;size=14;" value="Меры этапа: лаборатория не получает Ф. И. О. — только псевдоним (ID заявки); API-контракты скрывают конфиденциальные категории; авторизация OAuth2 + mTLS; объектная авторизация (нельзя запросить чужую заявку); ручной ввод реестров упразднён; Data Lineage в каталоге данных" vertex="1">
+          <mxGeometry height="170" width="330" x="720" y="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5. Бэк-офис (To-Be)" id="dfd-tobe-p5">
+    <mxGraphModel dx="1222" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t5title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="DFD To-Be. Процесс 5: Бэк-офис — меры защиты" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t5e1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Сотрудник&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="t5e2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="Поставщик&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="t5e3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C6477;fontColor=#ffffff;strokeColor=#4D4D4D;" value="ФНС / госорганы&#xa;[внешняя сущность]" vertex="1">
+          <mxGeometry height="70" width="160" x="40" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="t5pr1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P1. Кадровый учёт и зарплата&#xa;[изолированный контур,&#xa;RBAC «бухгалтерия»]" vertex="1">
+          <mxGeometry height="110" width="210" x="320" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t5pr2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P2. Учёт ТМЦ и закупок&#xa;[RBAC «склад»]" vertex="1">
+          <mxGeometry height="100" width="210" x="320" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="t5pr3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;" value="P3. Налоговая отчётность&#xa;[ЭДО, подписание ЭП]" vertex="1">
+          <mxGeometry height="100" width="210" x="320" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="t5d1" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D1. 1С:Бухгалтерия [клиент-серверный&#xa;режим, СУБД + TDE, тег confidential-finance,&#xa;роли на уровне приложения и СУБД]" vertex="1">
+          <mxGeometry height="80" width="270" x="800" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="t5d2" parent="1" style="shape=partialRectangle;right=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#0D5091;strokeWidth=0;" value="D2. 1С:Торговля и склад&#xa;[клиент-серверный режим, СУБД,&#xa;тег internal]" vertex="1">
+          <mxGeometry height="80" width="270" x="790" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="t5f1" edge="1" parent="1" source="t5e1" style="endArrow=blockThin;html=1;fontSize=10;" target="t5pr1" value="ПДн сотрудника&lt;br&gt;[сбор по согласию,&lt;br&gt;минимизация]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5f2" edge="1" parent="1" source="t5pr1" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="t5d1" value="записи [RBAC, аудит]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5f3" edge="1" parent="1" source="t5e2" style="endArrow=blockThin;html=1;fontSize=10;" target="t5pr2" value="накладные, счета">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5f4" edge="1" parent="1" source="t5pr2" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="t5d2" value="приход/расход [RBAC, аудит]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5f5" edge="1" parent="1" source="t5d2" style="endArrow=blockThin;startArrow=blockThin;html=1;fontSize=10;" target="t5d1" value="обмен через шину/API [mTLS, контроль&#xa;состава передаваемых данных, lineage]">
+          <mxGeometry relative="1" x="0.1282" y="50" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1120" y="440" />
+              <mxPoint x="1120" y="300" />
+              <mxPoint x="1120" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t5f6" edge="1" parent="1" source="t5d1" style="endArrow=blockThin;html=1;fontSize=10;" target="t5pr3" value="данные для деклараций [по роли]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="280" />
+              <mxPoint x="640" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t5f7" edge="1" parent="1" source="t5pr3" style="endArrow=blockThin;html=1;fontSize=10;" target="t5e3" value="отчётность [ЭДО,&lt;br&gt;шифрование, ЭП]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;size=14;" value="Меры этапа: 1С переведена в клиент-серверный режим — прямого доступа к файлам БД нет; зарплатный контур изолирован; обмен 1С↔1С через контролируемую шину вместо OLE; отчётность — через защищённый ЭДО с электронной подписью" vertex="1">
+          <mxGeometry height="150" width="330" x="790" y="550" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

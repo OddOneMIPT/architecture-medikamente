@@ -1,0 +1,165 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="C2 Движок классификации" id="c2-classification-engine">
+    <mxGraphModel dx="1629" dy="1099" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="C2 (Container). Движок классификации данных перед пакетной загрузкой в аналитическое хранилище" vertex="1">
+          <mxGeometry height="30" width="1000" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="srcBoundary" parent="1" style="rounded=1;fontSize=12;fontStyle=1;whiteSpace=wrap;html=1;dashed=1;arcSize=6;fillColor=none;strokeColor=#666666;fontColor=#333333;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;" value="Источники данных" vertex="1">
+          <mxGeometry height="560" width="260" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srcDB" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;strokeColor=#736782;arcSize=10;" value="Операционные БД&#xa;[PostgreSQL]&#xa;ЭМК, записи, CRM, платежи" vertex="1">
+          <mxGeometry height="80" width="220" x="60" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="srcFiles" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;strokeColor=#736782;arcSize=10;" value="Legacy-файлы&#xa;[Excel / PDF / JPG]&#xa;структуры меняются,&#xa;разметки конфиденциальности нет" vertex="1">
+          <mxGeometry height="90" width="220" x="60" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="src1C" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;strokeColor=#736782;arcSize=10;" value="1С:Бухгалтерия,&#xa;1С:Торговля и склад&#xa;[выгрузки]" vertex="1">
+          <mxGeometry height="80" width="220" x="60" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="engineBoundary" parent="1" style="rounded=1;fontSize=13;fontStyle=1;whiteSpace=wrap;html=1;dashed=1;arcSize=4;fillColor=none;strokeColor=#0D5091;fontColor=#0D5091;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;" value="Движок классификации данных [Software System]" vertex="1">
+          <mxGeometry height="980" width="800" x="360" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Ingestion-коннекторы&#xa;[Container: Java/Spark]&#xa;Пакетная выгрузка и CDC из источников;&#xa;шифрование данных при приёме" vertex="1">
+          <mxGeometry height="90" width="280" x="400" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="staging" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Staging — карантинная зона&#xa;[Container: S3/MinIO, SSE]&#xa;Неклассифицированные данные изолированы:&#xa;доступ только у пайплайна, людям закрыт" vertex="1">
+          <mxGeometry height="90" width="280" x="400" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="schema" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Детектор структуры / Schema Registry&#xa;[Container]&#xa;Выявляет схему и её изменения (drift);&#xa;новые/изменённые поля направляет&#xa;на классификацию заново" vertex="1">
+          <mxGeometry height="100" width="280" x="400" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ruleCls" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Rule-based классификатор&#xa;[Container]&#xa;Регулярные выражения и словари:&#xa;телефоны, e-mail, паспорта, СНИЛС,&#xa;коды диагнозов МКБ" vertex="1">
+          <mxGeometry height="100" width="280" x="400" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="mlCls" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="ML-классификатор&#xa;[Container: Python/NER]&#xa;Распознаёт ПДн и медицинские сущности&#xa;в неструктурированных текстах и сканах&#xa;(OCR); выдаёт класс + confidence" vertex="1">
+          <mxGeometry height="100" width="280" x="720" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Очередь ручной верификации&#xa;[Container: UI для data steward]&#xa;Записи с confidence ниже порога;&#xa;решения возвращаются в обучение ML" vertex="1">
+          <mxGeometry height="90" width="280" x="720" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="tagging" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Сервис тегирования&#xa;[Container]&#xa;Проставляет теги public / internal /&#xa;confidential-pii / confidential-finance /&#xa;medical-secret на колонки и файлы" vertex="1">
+          <mxGeometry height="100" width="280" x="400" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;fontColor=#1a3300;strokeColor=#82b366;arcSize=10;" value="Policy Enforcer&#xa;[Container]&#xa;По тегу применяет политику до загрузки:&#xa;псевдонимизация, маскирование,&#xa;токенизация, шифрование колонок" vertex="1">
+          <mxGeometry height="100" width="280" x="400" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="orch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Оркестратор&#xa;[Container: Airflow]&#xa;Расписание пакетных загрузок, retry,&#xa;контроль зависимостей шагов" vertex="1">
+          <mxGeometry height="90" width="280" x="720" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#0D5091;arcSize=10;" value="Метрики и мониторинг&#xa;[Container: Victoria Metrics + Elastic]&#xa;Precision/recall, покрытие тегами, доля&#xa;ручных проверок, latency пайплайна" vertex="1">
+          <mxGeometry height="90" width="280" x="720" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="dwhBoundary" parent="1" style="rounded=1;fontSize=12;fontStyle=1;whiteSpace=wrap;html=1;dashed=1;arcSize=6;fillColor=#E6E0F8;opacity=50;strokeColor=#9673a6;fontColor=#333333;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;" value="Аналитическое хранилище данных (слои с учётом Privacy by Design)" vertex="1">
+          <mxGeometry height="640" width="380" x="1220" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dwhRaw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9673a6;fontColor=#ffffff;strokeColor=#7a5c8a;arcSize=10;" value="Raw-слой&#xa;Классифицированные исходные данные,&#xa;шифрование, доступ только у пайплайнов&#xa;и по break-glass процедуре" vertex="1">
+          <mxGeometry height="100" width="320" x="1250" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dwhCore" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9673a6;fontColor=#ffffff;strokeColor=#7a5c8a;arcSize=10;" value="Core-слой (детальные данные)&#xa;Конфиденциальные колонки зашифрованы&#xa;или токенизированы; доступ по тегам&#xa;через RBAC/ABAC" vertex="1">
+          <mxGeometry height="100" width="320" x="1250" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="dwhMart" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9673a6;fontColor=#ffffff;strokeColor=#7a5c8a;arcSize=10;" value="Curated-слой (витрины, ClickHouse)&#xa;Обезличенные данные (псевдонимизация,&#xa;k-анонимность, агрегация) — единственный&#xa;слой для аналитиков, BI и ML" vertex="1">
+          <mxGeometry height="100" width="320" x="1250" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;fontColor=#1a3300;strokeColor=#82b366;arcSize=10;" value="Каталог данных&#xa;[OpenMetadata/DataHub]&#xa;Теги, lineage, retention,&#xa;владельцы наборов данных" vertex="1">
+          <mxGeometry height="90" width="320" x="1250" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="siem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;fontColor=#1a3300;strokeColor=#82b366;arcSize=10;" value="SIEM / Алертинг&#xa;[Elastic + Victoria Metrics]&#xa;Аудит доступа к тегированным данным,&#xa;алерты на аномалии" vertex="1">
+          <mxGeometry height="90" width="320" x="1250" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="srcDB" style="endArrow=blockThin;html=1;fontSize=10;" target="ingest" value="пакетная выгрузка / CDC [mTLS]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="srcFiles" style="endArrow=blockThin;html=1;fontSize=10;" target="ingest" value="файлы [защищённый канал]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="275" />
+              <mxPoint x="330" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="src1C" style="endArrow=blockThin;html=1;fontSize=10;" target="ingest" value="выгрузки">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="345" y="400" />
+              <mxPoint x="345" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="ingest" style="endArrow=blockThin;html=1;fontSize=10;" target="staging" value="сырые данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="staging" style="endArrow=blockThin;html=1;fontSize=10;" target="schema" value="батчи на анализ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="schema" style="endArrow=blockThin;html=1;fontSize=10;" target="ruleCls" value="структурированные поля">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="schema" style="endArrow=blockThin;html=1;fontSize=10;" target="mlCls" value="неструктурированные тексты, сканы">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="ruleCls" style="endArrow=blockThin;html=1;fontSize=10;" target="tagging" value="класс + правило">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="mlCls" style="endArrow=blockThin;html=1;fontSize=10;" target="tagging" value="класс + confidence ≥ порога">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="675" />
+              <mxPoint x="700" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="mlCls" style="endArrow=blockThin;html=1;fontSize=10;dashed=1;" target="review" value="confidence ниже порога">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="review" style="endArrow=blockThin;html=1;fontSize=10;dashed=1;" target="tagging" value="вердикт стюарда&#xa;(+ дообучение модели)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="tagging" style="endArrow=blockThin;html=1;fontSize=10;" target="policy" value="тегированные данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="policy" style="endArrow=blockThin;html=1;fontSize=10;" target="dwhRaw" value="загрузка с применёнными политиками">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="900" />
+              <mxPoint x="1190" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="dwhRaw" style="endArrow=blockThin;html=1;fontSize=10;" target="dwhCore" value="очистка, нормализация&#xa;[теги наследуются]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="dwhCore" style="endArrow=blockThin;html=1;fontSize=10;" target="dwhMart" value="обезличивание&#xa;[псевдонимизация, k-анонимность]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="tagging" style="endArrow=blockThin;html=1;fontSize=10;dashed=1;" target="catalog" value="регистрация тегов и lineage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="820" />
+              <mxPoint x="1100" y="820" />
+              <mxPoint x="1100" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="orch" style="endArrow=blockThin;html=1;fontSize=10;dashed=1;" target="metrics" value="управляет шагами пайплайна">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="metrics" style="endArrow=blockThin;html=1;fontSize=10;dashed=1;" target="siem" value="события и метрики качества">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="305" />
+              <mxPoint x="1130" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
